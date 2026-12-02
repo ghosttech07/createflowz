@@ -31,7 +31,7 @@ export default function Home() {
         <p className="hero-kicker" id="top"><span aria-hidden="true" />Social media &amp; content agency for growing brands</p>
 
         <div className="hero-head">
-          <h1 id="hero-title">Social media that <br className="br-desk" />brings you <mark>client</mark></h1>
+          <h1 id="hero-title">Social media that <br className="br-desk" />brings you <mark>clients</mark></h1>
           <p className="hero-lede">We plan, shoot, edit and post your reels, run your ads and automate your DMs, so your followers turn into paying customers.</p>
         </div>
 
