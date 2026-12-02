@@ -1,13 +1,14 @@
 import Link from "next/link";
 import MobileMenu from "./mobile-menu";
 import { Arrow } from "./icons";
+import { site, services } from "@/lib/content";
 
 export const nav = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Process", href: "/process" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function SiteHeader() {
@@ -17,7 +18,7 @@ export function SiteHeader() {
       <nav className="nav" aria-label="Main">
         {nav.map((n) => <Link key={n.label} href={n.href}>{n.label}</Link>)}
       </nav>
-      <Link href="/#contact" className="btn btn-lime btn-sm">Free audit <Arrow /></Link>
+      <Link href="/contact" className="btn btn-lime btn-sm">Free audit <Arrow /></Link>
       <MobileMenu>
         <summary aria-label="Open menu"><span /><span /></summary>
         <div className="menu-panel">
@@ -28,8 +29,8 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link href="/#contact" className="btn btn-lime menu-cta">Get my free audit <Arrow /></Link>
-          <p className="menu-meta">Reply within 24h · <a href="mailto:hello@createflowz.com">hello@createflowz.com</a></p>
+          <Link href="/contact" className="btn btn-lime menu-cta">Get my free audit <Arrow /></Link>
+          <p className="menu-meta">Reply within 24h · <a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
       </MobileMenu>
     </header>
@@ -48,7 +49,7 @@ export function CtaBand({
   title = "Not sure where to start?",
   text = "Get a free audit of your Instagram. We’ll show you exactly what to fix, in a 20-minute call.",
   action = "Get my free Instagram audit",
-  href = "/#contact",
+  href = "/contact",
 }: { title?: string; text?: string; action?: string; href?: string }) {
   return (
     <section className="cta" aria-label={title}>
@@ -61,10 +62,12 @@ export function CtaBand({
   );
 }
 
+// "Follow" only appears once real profile URLs are added to site.social in content.ts (no dead links).
+const social = Object.entries(site.social).filter((e): e is [string, string] => Boolean(e[1]));
 const footerCols: [string, [string, string][]][] = [
-  ["Agency", [["About", "/about"], ["Work", "/work"], ["Process", "/process"], ["Careers", "/careers"]]],
-  ["Services", [["Social media", "/process#social"], ["Reels & video", "/process#reels"], ["Automation", "/process#automation"], ["Websites", "/process#websites"]]],
-  ["Follow", [["Instagram", "#instagram"], ["LinkedIn", "#linkedin"], ["YouTube", "#youtube"], ["Behance", "#behance"]]],
+  ["Agency", [["About", "/about"], ["Work", "/work"], ["Process", "/process"], ["Blog", "/blog"], ["Careers", "/careers"], ["Contact", "/contact"]]],
+  ["Services", services.map((s) => [s.short, `/services/${s.slug}`])],
+  ...(social.length ? [["Follow", social] as [string, [string, string][]]] : []),
 ];
 
 export function SiteFooter() {
@@ -79,12 +82,14 @@ export function SiteFooter() {
           {footerCols.map(([t, links]) => (
             <nav key={t} aria-label={t}>
               <p>{t}</p>
-              {links.map(([l, href]) => <Link key={l} href={href}>{l}</Link>)}
+              {links.map(([l, href]) =>
+                href.startsWith("http") ? <a key={l} href={href} rel="noopener">{l}</a> : <Link key={l} href={href}>{l}</Link>,
+              )}
             </nav>
           ))}
         </div>
       </div>
-      <div className="footer-bottom"><span>© 2026 Createflowz</span><span><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></span></div>
+      <div className="footer-bottom"><span>© 2026 Createflowz</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span></div>
     </footer>
   );
 }

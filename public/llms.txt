@@ -1,0 +1,27 @@
+# Createflowz
+
+> Createflowz is a branding & web studio that plans, shoots, edits and posts social media content, runs ads, automates Instagram DMs and builds websites, so followers turn into paying customers. We work month to month with no long contracts and start every client with a free Instagram audit.
+
+Placeholder summary: replace with the final copy. Update the URLs below if the domain changes.
+
+## Services
+
+- [Social Media Management](https://createflowz.vercel.app/services/social): Strategy, calendars, posting and community, handled end to end.
+- [Reels & Video Editing](https://createflowz.vercel.app/services/reels): Short-form video with hooks built for retention.
+- [Automation & DM Funnels](https://createflowz.vercel.app/services/automation): Comment-to-DM flows that capture and follow up leads.
+- [Paid Ads](https://createflowz.vercel.app/services/ads): Meta and Google campaigns built on content that already works.
+- [Branding & Design](https://createflowz.vercel.app/services/branding): Identity, templates and carousels.
+- [Websites & Landing Pages](https://createflowz.vercel.app/services/websites): Fast sites designed in Figma and built to book calls.
+
+## Company
+
+- [About](https://createflowz.vercel.app/about): Who we are and how we work with brands.
+- [Process](https://createflowz.vercel.app/process): How we run each service, step by step.
+- [Work](https://createflowz.vercel.app/work): Case studies.
+- [Blog](https://createflowz.vercel.app/blog): Guides on Instagram, reels, ads and automation.
+- [Careers](https://createflowz.vercel.app/careers): Open roles.
+
+## Contact
+
+- [Free Instagram audit and contact form](https://createflowz.vercel.app/contact)
+- Email: hello@createflowz.com

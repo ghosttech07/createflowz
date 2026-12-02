@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow, Icon } from "@/components/icons";
 import { PageHero, CtaBand, SiteFooter, WhatsApp } from "@/components/site";
 import { services, stats } from "@/lib/content";
 import CountUp from "@/components/count-up";
+import JsonLd from "@/components/json-ld";
+import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "About us",
   description: "Createflowz is a branding & web studio that runs social media like a growth team: strategy, reels, ads, automation and websites under one roof.",
-};
+  path: "/about",
+});
 
 const values = [
   { title: "Clients, not likes", text: "Every post, reel and ad has one job: bring you enquiries, bookings or sales. If a number doesn’t help with that, we don’t report it." },
@@ -59,7 +61,7 @@ export default function AboutPage() {
         <p className="lead">Hire us for one service or the whole engine. Tap any service to see exactly how we run it.</p>
         <div className="svc-rows">
           {services.map((s) => (
-            <Link key={s.slug} href={`/process#${s.slug}`}>
+            <Link key={s.slug} href={`/services/${s.slug}`}>
               <span className="flow-icon"><Icon name={s.icon} /></span>
               <h3>{s.name}</h3>
               <p>{s.text}</p>
@@ -80,6 +82,7 @@ export default function AboutPage() {
       </section>
 
       <CtaBand />
+      <JsonLd data={breadcrumbLd([{ name: "About us", path: "/about" }])} />
       <SiteFooter />
       <WhatsApp />
     </>

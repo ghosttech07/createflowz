@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import { Arrow, Tick, Plus, Icon } from "@/components/icons";
 import { PageHero, CtaBand, SiteFooter, WhatsApp } from "@/components/site";
+import JsonLd from "@/components/json-ld";
+import { pageMeta, breadcrumbLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Careers",
   description: "Open roles at Createflowz: video editors, social media managers, designers, ad specialists and developers. See requirements and apply.",
-};
+  path: "/careers",
+});
 
 // Draft roles. Set `open: false` to hide a role without deleting it.
 type Role = {
@@ -217,6 +219,7 @@ export default function CareersPage() {
         action="Send your portfolio"
         href={apply("Open application")}
       />
+      <JsonLd data={breadcrumbLd([{ name: "Careers", path: "/careers" }])} />
       <SiteFooter />
       <WhatsApp />
     </>

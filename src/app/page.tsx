@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow, Tick, Icon, Eyebrow } from "@/components/icons";
 import { SiteHeader, SiteFooter, CtaBand } from "@/components/site";
-import { services, cases, steps, stats } from "@/lib/content";
+import { services, cases, steps, stats, chips, homeFaqs } from "@/lib/content";
 import CountUp from "@/components/count-up";
+import ContactSection from "@/components/contact-section";
+import FaqSection from "@/components/faq";
 
 const problems = [
   { n: "01", title: "Posting without a plan", text: "A 90-day content strategy built around what your buyers actually search and watch." },
@@ -17,7 +19,6 @@ const quotes = [
   { text: "The DM automation alone paid for the whole retainer in the first week.", role: "Real estate agent" },
 ];
 
-const chips = ["Social media management", "Reels & video editing", "DM automation", "Meta & Google ads", "Branding", "Websites"];
 const marquee = ["Social Media", "Reels & Video", "Paid Ads", "Automation", "Branding", "Websites"];
 const logos = ["Brewhaus", "FITLAB", "nestify", "Glowé", "URBANLY", "Kraft & Co"];
 
@@ -41,8 +42,8 @@ export default function Home() {
         <div className="hero-actions">
           <div>
             <div className="btn-row">
-              <a href="#contact" className="btn btn-lime">Get my free Instagram audit <Arrow /></a>
-              <a href="#services" className="btn btn-ghost">See packages &amp; pricing <Arrow /></a>
+              <Link href="/contact" className="btn btn-lime">Get my free Instagram audit <Arrow /></Link>
+              <Link href="/services" className="btn btn-ghost">See packages &amp; pricing <Arrow /></Link>
             </div>
             <p className="assurances">
               <span><Tick />Free 20-min call</span><span><Tick />No long contracts</span><span><Tick />Reply within 24h</span>
@@ -111,7 +112,7 @@ export default function Home() {
           </div>
           <div className="sec-side">
             <p className="sec-lede">Pick one service or let us run the whole engine. Either way, you get one team and one plan.</p>
-            <Link href="/process" className="btn btn-dark">See how each service works <Arrow /></Link>
+            <Link href="/services" className="btn btn-dark">Explore all services <Arrow /></Link>
           </div>
         </div>
         <div className="services">
@@ -119,9 +120,9 @@ export default function Home() {
             <article key={s.name} className={"dark" in s && s.dark ? "service dark" : "service"}>
               <div className="service-top">
                 <span className="service-icon"><Icon name={s.icon} /></span>
-                <Link href={`/process#${s.slug}`} className="service-arrow" aria-label={`How we do ${s.name}`}><Arrow /></Link>
+                <Link href={`/services/${s.slug}`} className="service-arrow" aria-label={`Learn more about ${s.name}`}><Arrow /></Link>
               </div>
-              <h3>{s.name}</h3>
+              <h3><Link href={`/services/${s.slug}`}>{s.name}</Link></h3>
               <p>{s.text}</p>
               <ul>{s.points.map((p) => <li key={p}><span><Tick /></span>{p}</li>)}</ul>
             </article>
@@ -144,8 +145,8 @@ export default function Home() {
             <article key={c.name} className="case">
               <Image src={c.img} alt={`${c.alt}. Result: ${c.metric} ${c.metricLabel.toLowerCase()}`} width={1176} height={800} sizes="(min-width: 1440px) 588px, (min-width: 900px) 46vw, 92vw" />
               <div className="case-foot">
-                <div><h3>{c.name}</h3><p>{c.tags}</p></div>
-                <Link href={`/work#${c.slug}`} className="case-arrow" aria-label={`Open case study: ${c.name}`}><Arrow /></Link>
+                <div><h3><Link href={`/work/${c.slug}`}>{c.name}</Link></h3><p>{c.tags}</p></div>
+                <Link href={`/work/${c.slug}`} className="case-arrow" aria-label={`Open case study: ${c.name}`}><Arrow /></Link>
               </div>
             </article>
           ))}
@@ -183,29 +184,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="contact-wrap" aria-labelledby="audit-title">
-        <div className="contact">
-          <div className="contact-copy">
-            <Eyebrow>Let’s talk</Eyebrow>
-            <h2 id="audit-title">Get your free<br /> Instagram audit.</h2>
-            <p>Share your handle and goals. Within 24 hours we’ll send a short video audit and book a 20-minute call to walk you through it. No cost, no obligation.</p>
-            <p className="contact-lines"><a href="mailto:hello@createflowz.com">hello@createflowz.com</a><br />+91 00000 00000<br />Mon–Sat · 10am–7pm IST</p>
-          </div>
-          <form className="form" action="mailto:hello@createflowz.com" method="post" encType="text/plain">
-            <label>Name *<input name="name" type="text" placeholder="Your name" required autoComplete="name" /></label>
-            <label>Email *<input name="email" type="email" placeholder="you@brand.com" required autoComplete="email" /></label>
-            <label>What do you need? *
-              <select name="service" required defaultValue="">
-                <option value="" disabled>Select a service</option>
-                {chips.map((c) => <option key={c}>{c}</option>)}
-              </select>
-            </label>
-            <label>Instagram handle or website<textarea name="handle" placeholder="@yourbrand" rows={3} /></label>
-            <button type="submit" className="btn btn-dark">Send me my free audit <Arrow /></button>
-            <p className="form-note">We reply within 24 hours. No spam, ever.</p>
-          </form>
-        </div>
-      </section>
+      <FaqSection faqs={homeFaqs} />
+
+      <ContactSection />
 
       <SiteFooter />
     </>
