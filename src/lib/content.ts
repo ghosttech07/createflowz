@@ -18,8 +18,8 @@ export const site = {
 // (a square image in /public/brands that shows only the brand's name); brands without one are skipped.
 export const proofBrands: { name: string; logo?: string }[] = [
   { name: "Aram", logo: "/brands/aram.webp" },
-  { name: "Alt" }, // add logo: "/brands/alt.webp" once the image file is available
-  { name: "Burger Nook" }, // add logo: "/brands/burger-nook.webp" once the image file is available
+  { name: "Alt", logo: "/brands/alt.webp" },
+  { name: "Burger Nook", logo: "/brands/burger-nook.webp" },
   { name: "Melt Pizza Co.", logo: "/brands/melt.webp" },
 ];
 

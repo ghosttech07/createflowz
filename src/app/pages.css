@@ -288,3 +288,6 @@ h2 + .lead { margin-top: 20px; }
 @media (prefers-reduced-motion: reduce) { .faq-item p { animation: none; } }
 /* Footer logo on phones: larger than the header logo, still fits the column */
 @media (max-width: 640px) { .footer-brand .logo { width: min(100%, 300px); height: 56px; } }
+
+/* Hero brand badge on phones: slightly smaller circles so the text beside them stays on one line */
+@media (max-width: 640px) { .dots { gap: 6px; } .dots li { width: 46px; height: 46px; } .proof { gap: 14px; } }
