@@ -51,13 +51,9 @@ export default function Home() {
           </div>
           <div className="proof">
             <ul className="dots" aria-label="Some of the brands we work with">
-              {proofBrands.map((b) =>
-                b.logo ? (
-                  <li key={b.name}><Image src={b.logo} alt={b.name} width={44} height={44} /></li>
-                ) : (
-                  <li key={b.name} aria-hidden="true" />
-                ),
-              )}
+              {proofBrands.filter((b) => b.logo).map((b) => (
+                <li key={b.name}><Image src={b.logo!} alt={b.name} width={56} height={56} /></li>
+              ))}
             </ul>
             <p><strong>35+ brands</strong>trust us with their growth</p>
           </div>

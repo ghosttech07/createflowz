@@ -14,12 +14,12 @@ export const site = {
   social: {} as Partial<Record<"Instagram" | "LinkedIn" | "YouTube" | "Behance", string>>,
 };
 
-// The round brand badges next to "35+ brands" in the hero. Give a brand a `logo` (a square image in /public/brands)
-// and its circle shows the logo; a brand without one shows a plain coloured circle.
+// The round brand badges next to "35+ brands" in the hero. A brand appears once it has a `logo`
+// (a square image in /public/brands that shows only the brand's name); brands without one are skipped.
 export const proofBrands: { name: string; logo?: string }[] = [
   { name: "Aram", logo: "/brands/aram.webp" },
-  { name: "Brand 2" },
-  { name: "Brand 3" },
+  { name: "Alt" }, // add logo: "/brands/alt.webp" once the image file is available
+  { name: "Burger Nook" }, // add logo: "/brands/burger-nook.webp" once the image file is available
   { name: "Melt Pizza Co.", logo: "/brands/melt.webp" },
 ];
 
