@@ -287,4 +287,4 @@ h2 + .lead { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-item p { animation: none; } }
 /* Footer logo on phones: larger than the header logo, still fits the column */
-@media (max-width: 640px) { .footer-brand .logo { width: 240px; height: 45px; } }
+@media (max-width: 640px) { .footer-brand .logo { width: min(100%, 300px); height: 56px; } }
