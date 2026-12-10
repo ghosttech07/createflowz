@@ -271,7 +271,7 @@ h2 {
 /* Footer */
 .footer { background: var(--card); color: #fff; padding: 90px var(--pad) 104px; }
 .footer-top { display: flex; justify-content: space-between; gap: 40px; }
-.footer-brand { padding-top: 22px; width: min(100%, 600px); }
+.footer-brand { padding-top: 22px; width: min(100%, 800px); }
 .footer-brand .logo { display: block; width: 100%; height: auto; aspect-ratio: 5.4; }
 .footer-brand p { max-width: 340px; margin-top: 26px; color: var(--muted-2); font-size: 17px; line-height: 30px; }
 .footer-cols { display: flex; }
