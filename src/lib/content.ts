@@ -14,6 +14,15 @@ export const site = {
   social: {} as Partial<Record<"Instagram" | "LinkedIn" | "YouTube" | "Behance", string>>,
 };
 
+// The round brand badges next to "35+ brands" in the hero. Give a brand a `logo` (a square image in /public/brands)
+// and its circle shows the logo; a brand without one shows a plain coloured circle.
+export const proofBrands: { name: string; logo?: string }[] = [
+  { name: "Aram", logo: "/brands/aram.webp" },
+  { name: "Brand 2" },
+  { name: "Brand 3" },
+  { name: "Melt Pizza Co.", logo: "/brands/melt.webp" },
+];
+
 export const chips = ["Social media management", "Reels & video editing", "DM automation", "Meta & Google ads", "Branding", "Websites"];
 
 export const services = [

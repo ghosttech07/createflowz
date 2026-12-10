@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow, Tick, Icon, Eyebrow } from "@/components/icons";
 import { SiteHeader, SiteFooter, CtaBand } from "@/components/site";
-import { services, cases, steps, stats, chips, homeFaqs } from "@/lib/content";
+import { services, cases, steps, stats, chips, homeFaqs, proofBrands } from "@/lib/content";
 import CountUp from "@/components/count-up";
 import ContactSection from "@/components/contact-section";
 import FaqSection from "@/components/faq";
@@ -50,7 +50,15 @@ export default function Home() {
             </p>
           </div>
           <div className="proof">
-            <div className="dots" aria-hidden="true"><i /><i /><i /><i /></div>
+            <ul className="dots" aria-label="Some of the brands we work with">
+              {proofBrands.map((b) =>
+                b.logo ? (
+                  <li key={b.name}><Image src={b.logo} alt={b.name} width={44} height={44} /></li>
+                ) : (
+                  <li key={b.name} aria-hidden="true" />
+                ),
+              )}
+            </ul>
             <p><strong>35+ brands</strong>trust us with their growth</p>
           </div>
         </div>
