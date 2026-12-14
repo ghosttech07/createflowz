@@ -74,10 +74,10 @@ h2 {
 }
 .nav {
   position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-  display: flex; align-items: center; height: 56px; padding: 0 14px;
+  display: flex; align-items: center; height: 56px; padding: 0 20px;
   border: 1px solid var(--line); border-radius: 999px; background: var(--card);
 }
-.nav a { padding: 0 18px; color: var(--muted); transition: color 0.2s; }
+.nav a { padding: 0 30px; color: var(--muted); transition: color 0.2s; }
 .nav a:hover, .nav a:focus-visible { color: #fff; }
 .menu { display: none; }
 

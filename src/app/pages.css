@@ -291,3 +291,6 @@ h2 + .lead { margin-top: 20px; }
 
 /* Hero brand badge on phones: slightly smaller circles so the text beside them stays on one line */
 @media (max-width: 640px) { .dots { gap: 6px; } .dots li { width: 46px; height: 46px; } .proof { gap: 14px; } }
+
+/* Desktop nav pill is longer; on smaller laptops keep it clear of the logo and the Free audit button */
+@media (max-width: 1240px) { .nav a { padding: 0 22px; } }
